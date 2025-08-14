@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Monika Devi</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    overflow-y: scroll; /* enable vertical scrollbar */
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    text-align: center;
+  }
+
+  /* Custom scrollbar styling */
+  body::-webkit-scrollbar {
+    width: 10px;
+  }
+  body::-webkit-scrollbar-track {
+    background: black;
+  }
+  body::-webkit-scrollbar-thumb {
+    background: #ff69b4;
+    border-radius: 5px;
+  }
+  body::-webkit-scrollbar-thumb:hover {
+    background: #ff1493;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-top: 15vh;
+    animation: glow 2s infinite alternate, gradientMove 4s ease infinite;
+    background: linear-gradient(90deg, #ff69b4, #ff1493, #ff69b4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 300% 300%;
+  }
+  h2 {
+    font-size: 2em;
+    margin-top: 10px;
+    color: #ff69b4;
+    animation: fadeIn 2s ease-in-out forwards;
+  }
+  #teluguText {
+    font-size: 1.5em;
+    color: #00ffff;
+    margin-top: 20px;
+    min-height: 180px;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: pre-wrap;
+    animation: fadeIn 3s ease-in-out forwards;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4; }
+    to { text-shadow: 0 0 20px #ff1493, 0 0 40px #ff1493; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+  .heart {
+    position: fixed;
+    font-size: 24px;
+    color: red;
+    animation: floatUp 5s linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+  }
+  #overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    color: #ff69b4;
+    z-index: 1000;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div id="overlay" style="display:none;">🎵 Tap to Start 🎵</div>
+
+<canvas id="birthdayCanvas"></canvas>
+
+<h1>🎉 హ్యాపీ బర్త్‌డే 🎉</h1>
+<h2>💖 మోనికా దేవి - 15/08/2007 💖</h2>
+
+<div id="teluguText"></div>
+
+<audio id="bgm" autoplay loop>
+  <source src="happy.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Try autoplay
+const audio = document.getElementById("bgm");
+audio.play().catch(() => {
+  document.getElementById("overlay").style.display = "flex";
+});
+document.getElementById("overlay").addEventListener("click", () => {
+  audio.play();
+  document.getElementById("overlay").style.display = "none";
+});
+
+// Fireworks
+const canvas = document.getElementById('birthdayCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+class Particle {
+  constructor(x, y, color) {
+    this.x = x;
+    this.y = y;
+    this.size = Math.random() * 3 + 1;
+    this.speedX = Math.random() * 6 - 3;
+    this.speedY = Math.random() * 6 - 3;
+    this.color = color;
+    this.life = 100;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.life -= 2;
+  }
+  draw() {
+    ctx.globalAlpha = this.life / 100;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+let particles = [];
+function fireworks() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height / 2;
+  const color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+  for (let i = 0; i < 50; i++) {
+    particles.push(new Particle(x, y, color));
+  }
+}
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach((p, i) => {
+    p.update();
+    p.draw();
+    if (p.life <= 0) particles.splice(i, 1);
+  });
+  requestAnimationFrame(animate);
+}
+setInterval(fireworks, 1000);
+animate();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+
+// Telugu typing
+const teluguMessage = `🌸 మోనికా దేవి, నీ పుట్టినరోజు శుభాకాంక్షలు! 🌸
+
+ఈ రోజు నీ జీవితంలో ఒక అందమైన పేజీ.
+నీ ప్రతి అడుగు విజయానికి దారి తీస్తుంది.
+నీ హృదయం ఎల్లప్పుడూ ప్రేమతో నిండిపోవాలి.
+నీ కలలు గగనతలం అందుకోవాలి.
+నీ నవ్వు మా జీవితానికి వెలుగునిస్తుంది.
+
+ఎప్పుడూ ఆరోగ్యంగా, ఆనందంగా, సంతోషంగా ఉండాలి.
+నీ జీవితం రంగుల హరివిల్లులా ప్రకాశించాలి.
+మేము నిన్ను ఎంతో ప్రేమిస్తున్నాం ❤️🎂`;
+
+let index = 0;
+function typeText() {
+  if (index < teluguMessage.length) {
+    document.getElementById('teluguText').innerHTML += teluguMessage.charAt(index);
+    index++;
+    setTimeout(typeText, 60);
+  }
+}
+typeText();
+
+// Hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => { heart.remove(); }, 5000);
+}
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
